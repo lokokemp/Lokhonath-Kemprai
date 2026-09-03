@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="100%" height="100%">
+  <defs>
+    <linearGradient id="jarGlow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3A1D13"/>
+      <stop offset="50%" stop-color="#24120B"/>
+      <stop offset="100%" stop-color="#120805"/>
+    </linearGradient>
+    <linearGradient id="chiliOil" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#E84826"/>
+      <stop offset="40%" stop-color="#A81D0C"/>
+      <stop offset="80%" stop-color="#5E0B02"/>
+      <stop offset="100%" stop-color="#240401"/>
+    </linearGradient>
+    <pattern id="chiliFlakes" width="60" height="60" patternUnits="userSpaceOnUse">
+      <circle cx="15" cy="20" r="3.5" fill="#FFC857" opacity="0.85"/>
+      <circle cx="45" cy="15" r="2.5" fill="#FFE29A" opacity="0.9"/>
+      <circle cx="30" cy="45" r="3" fill="#FFB03A" opacity="0.8"/>
+      <ellipse cx="25" cy="30" rx="4" ry="2.5" fill="#8C1306" transform="rotate(25 25 30)"/>
+      <ellipse cx="48" cy="40" rx="5" ry="3" fill="#B52410" transform="rotate(-35 48 40)"/>
+      <ellipse cx="12" cy="50" rx="3.5" ry="2" fill="#D43818" transform="rotate(15 12 50)"/>
+    </pattern>
+  </defs>
+
+  <!-- Left Side: Jar of Haflong Chili Oil -->
+  <rect x="0" y="0" width="460" height="675" fill="url(#jarGlow)"/>
+  
+  <!-- Outer glass rim & oil reflection -->
+  <circle cx="210" cy="337" r="210" fill="url(#chiliOil)"/>
+  <circle cx="210" cy="337" r="210" fill="url(#chiliFlakes)"/>
+  <circle cx="210" cy="337" r="210" fill="none" stroke="#FF8A65" stroke-width="4" opacity="0.3"/>
+  
+  <!-- Spoon with chili seeds -->
+  <path d="M 210 240 C 260 210 320 230 330 290 C 340 350 280 390 230 380 C 190 370 175 320 185 270 Z" fill="#FFE0B2" opacity="0.18"/>
+  <ellipse cx="245" cy="305" rx="55" ry="42" fill="#E65100" opacity="0.5"/>
+  <circle cx="235" cy="295" r="5" fill="#FFF8E1"/>
+  <circle cx="260" cy="315" r="4" fill="#FFE082"/>
+  <circle cx="225" cy="325" r="3" fill="#FFF9C4"/>
+
+  <!-- Right Side: Green brand background -->
+  <rect x="460" y="0" width="740" height="675" fill="#475C35"/>
+
+  <!-- Subtle authentic texture -->
+  <line x1="460" y1="0" x2="460" y2="675" stroke="#111111" stroke-width="2" opacity="0.2"/>
+
+  <!-- Hill Zing Emblem (Orange #F26A21) -->
+  <g transform="translate(830, 205)">
+    <!-- Stem / Lid -->
+    <path d="M -8 -95 C 10 -80 18 -60 20 -40 L -20 -40 C -18 -60 -15 -80 -8 -95 Z" fill="#F26A21"/>
+    <path d="M -75 -40 L 75 -22 L 70 0 L -80 -18 Z" fill="#F26A21"/>
+    
+    <!-- Body H Shape -->
+    <path d="M -75 12 L 75 12 L 75 120 L 32 120 L 32 78 L -32 78 L -32 120 L -75 120 Z" fill="#F26A21"/>
+    
+    <!-- Cutout Seed / Triangle in Center -->
+    <polygon points="0,30 -22,66 22,66" fill="#475C35"/>
+  </g>
+
+  <!-- Typography -->
+  <!-- "Hill Zing" Display -->
+  <text x="830" y="420" text-anchor="middle" font-family="'Syne', 'Cabinet Grotesk', system-ui, -apple-system, sans-serif" font-weight="900" font-size="80" fill="#F26A21" letter-spacing="-1">Hill Zing</text>
+  
+  <!-- Subtitle Tagline -->
+  <text x="830" y="475" text-anchor="middle" font-family="'Plus Jakarta Sans', system-ui, -apple-system, sans-serif" font-weight="500" font-size="23" fill="#F7F5EE" letter-spacing="0.5">From the Hill that gives you Zing</text>
+
+  <!-- Bottom origin stamp -->
+  <rect x="710" y="525" width="240" height="34" fill="#3B4C2C" rx="4"/>
+  <text x="830" y="547" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="12" font-weight="600" fill="#E2DFC8" letter-spacing="2">HAFLONG, DIMA HASAO</text>
+</svg>
