@@ -139,7 +139,28 @@ export const PROJECTS: Project[] = [
     metrics: ['8-Stage Brand System', 'Haflong Farm-Sourced', '100% Handcrafted Identity'],
     tools: ['Brand Identity', 'Packaging Design', 'Vector Illustration', 'Typography', 'Design Systems'],
     layoutType: 'image-right',
-    pdfUrl: '/hill-zing-brand-presentation.pdf'
+    link: 'https://www.behance.net/gallery/259343001/Hill-Zing'
+  },
+  {
+    id: 'project-03',
+    number: '03',
+    title: 'Bhorosa',
+    subtitle: 'A Service Design Study to Improve Commuter Experience in the Public Transport System of Guwahati',
+    category: 'UI/UX',
+    categorySlug: 'ui-ux',
+    year: '2026',
+    role: 'Service & UX Designer (Guided by Prof. Santosh Jagtap)',
+    client: 'IIT Guwahati · Thesis Project',
+    image: '/images/bhorosa-cover-v2.webp',
+    shortDescription: 'A Service Design Study to Improve Commuter Experience in the Public Transport System of Guwahati — grounded in trust and reliance (ভৰসা) for daily bus commuters.',
+    overview: 'Bhorosa (ভৰসা, meaning trust or reliance in Assamese) is a thesis project and service design study focused on improving the daily commuter experience in Guwahati’s public bus transport system.',
+    problem: 'Daily bus commuters in Guwahati experience unpredictable arrival times, unclear route guidance, and fragmented touchpoints that diminish trust and reliability across public transit.',
+    process: 'Conducted contextual field research across Guwahati bus corridors under the guidance of Prof. Santosh Jagtap, mapped end-to-end commuter pain points, and designed a trust-centered service blueprint and UX touchpoints.',
+    outcome: 'Delivered a cohesive service design study and commuter experience framework tailored for Guwahati’s public bus network.',
+    metrics: ['Guwahati Bus Field Study', 'End-to-End Service Blueprint', 'Commuter Trust Framework'],
+    tools: ['Service Design', 'UX Research', 'Field Study', 'UI/UX Prototyping'],
+    layoutType: 'image-left',
+    link: 'https://www.behance.net/gallery/259341269/BHOROSA'
   }
 ];
 

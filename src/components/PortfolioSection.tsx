@@ -4,6 +4,7 @@ import { StarburstIcon } from './StarburstIcon';
 import { Project } from '../types';
 import { ArrowUpRight, Copy, Check, X, ExternalLink, FileText } from 'lucide-react';
 import { PdfPresentationModal } from './PdfPresentationModal';
+import { ProjectDetailModal } from './ProjectDetailModal';
 
 export const PortfolioSection: React.FC = () => {
   const [activeFilter, setActiveFilter] = useState<string>('all');
@@ -16,6 +17,7 @@ export const PortfolioSection: React.FC = () => {
     url: string;
     title: string;
   } | null>(null);
+  const [activeCaseStudy, setActiveCaseStudy] = useState<Project | null>(null);
   const [copied, setCopied] = useState(false);
 
   const filters = [
@@ -44,18 +46,21 @@ export const PortfolioSection: React.FC = () => {
       }
       return;
     }
-    const targetUrl = project.link || 'https://www.behance.net/gallery/237205687/Recurra-Active-Recurring-Payments-Manager';
-    setDisplayedLink({
-      title: project.title,
-      subtitle: project.subtitle,
-      url: targetUrl
-    });
-    setCopied(false);
-    try {
-      window.open(targetUrl, '_blank', 'noopener,noreferrer');
-    } catch {
-      // Handled via displayed dialog
+    if (project.link) {
+      setDisplayedLink({
+        title: project.title,
+        subtitle: project.subtitle,
+        url: project.link
+      });
+      setCopied(false);
+      try {
+        window.open(project.link, '_blank', 'noopener,noreferrer');
+      } catch {
+        // Handled via displayed dialog
+      }
+      return;
     }
+    setActiveCaseStudy(project);
   };
 
   return (
@@ -151,58 +156,102 @@ export const PortfolioSection: React.FC = () => {
               >
                 <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
                   {/* Image container */}
-                  <div
-                    onClick={(e) => handleProjectClick(project, e)}
-                    className={`lg:col-span-7 relative overflow-hidden bg-[#DDDAD4] min-h-[340px] md:min-h-[460px] cursor-pointer group/card ${
-                      isEven ? 'lg:order-1 border-b lg:border-b-0 lg:border-r border-[#111111]' : 'lg:order-2 border-b lg:border-b-0 lg:border-l border-[#111111]'
-                    }`}
-                    role="button"
-                    tabIndex={0}
-                    onKeyDown={(e) => {
-                      if (e.key === 'Enter' || e.key === ' ') {
-                        handleProjectClick(project);
-                      }
-                    }}
-                    aria-label={`View ${project.title} link`}
-                  >
-                    <img
-                      src={project.image}
-                      alt={project.title}
-                      referrerPolicy="no-referrer"
+                  {!project.pdfUrl && project.link ? (
+                    <div
+                      className={`lg:col-span-7 relative overflow-hidden bg-[#DDDAD4] min-h-[340px] md:min-h-[460px] cursor-pointer group/card ${
+                        isEven ? 'lg:order-1 border-b lg:border-b-0 lg:border-r border-[#111111]' : 'lg:order-2 border-b lg:border-b-0 lg:border-l border-[#111111]'
+                      }`}
+                    >
+                      <a
+                        href={project.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`View ${project.title} on Behance`}
+                        className="block w-full h-full relative focus:outline-none"
+                      >
+                        <img
+                          src={project.image}
+                          alt={project.title}
+                          referrerPolicy="no-referrer"
+                          onError={(e) => {
+                            if (project.id === 'project-02') {
+                              (e.currentTarget as HTMLImageElement).src = '/hill-zing-cover.jpg';
+                            }
+                          }}
+                          title="Click to view project on Behance"
+                          className="w-full h-full object-cover grayscale contrast-115 transition-all duration-500 ease-out group-hover/card:scale-105 group-hover/card:grayscale-0 cursor-pointer"
+                        />
+
+                        {/* Corner Crosshairs */}
+                        <div className="absolute top-3 left-3 text-xs font-mono font-bold text-white drop-shadow-md z-10 select-none">+</div>
+                        <div className="absolute top-3 right-3 text-xs font-mono font-bold text-white drop-shadow-md z-10 select-none">+</div>
+
+                        {/* Floating badge */}
+                        <div className="absolute top-4 left-4 z-10 bg-[#111111] text-white px-3 py-1 font-mono text-[11px] uppercase tracking-wider">
+                          {project.category}
+                        </div>
+
+                        {/* Hover Link Callout */}
+                        <div className="absolute bottom-4 right-4 z-10 opacity-0 group-hover/card:opacity-100 transition-opacity duration-300 bg-[#111111] text-white px-3 py-1.5 font-mono text-xs flex items-center gap-1.5 border border-white/20">
+                          <span>VIEW ON BEHANCE</span>
+                          <ArrowUpRight size={13} className="text-[#F04432]" />
+                        </div>
+                      </a>
+                    </div>
+                  ) : (
+                    <div
                       onClick={(e) => handleProjectClick(project, e)}
-                      onError={(e) => {
-                        if (project.id === 'project-02') {
-                          (e.currentTarget as HTMLImageElement).src = '/hill-zing-cover.jpg';
+                      className={`lg:col-span-7 relative overflow-hidden bg-[#DDDAD4] min-h-[340px] md:min-h-[460px] cursor-pointer group/card ${
+                        isEven ? 'lg:order-1 border-b lg:border-b-0 lg:border-r border-[#111111]' : 'lg:order-2 border-b lg:border-b-0 lg:border-l border-[#111111]'
+                      }`}
+                      role="button"
+                      tabIndex={0}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                          handleProjectClick(project);
                         }
                       }}
-                      title={project.pdfUrl ? 'Click to open PDF presentation' : 'Click to view project'}
-                      className="w-full h-full object-cover grayscale contrast-115 transition-all duration-700 group-hover/card:scale-105 group-hover/card:grayscale-0 cursor-pointer"
-                    />
+                      aria-label={`View ${project.title} link`}
+                    >
+                      <img
+                        src={project.image}
+                        alt={project.title}
+                        referrerPolicy="no-referrer"
+                        onClick={(e) => handleProjectClick(project, e)}
+                        onError={(e) => {
+                          if (project.id === 'project-02') {
+                            (e.currentTarget as HTMLImageElement).src = '/hill-zing-cover.jpg';
+                          }
+                        }}
+                        title={project.pdfUrl ? 'Click to open PDF presentation' : 'Click to view project'}
+                        className="w-full h-full object-cover grayscale contrast-115 transition-all duration-700 group-hover/card:scale-105 group-hover/card:grayscale-0 cursor-pointer"
+                      />
 
-                    {/* Corner Crosshairs */}
-                    <div className="absolute top-3 left-3 text-xs font-mono font-bold text-white drop-shadow-md z-10 select-none">+</div>
-                    <div className="absolute top-3 right-3 text-xs font-mono font-bold text-white drop-shadow-md z-10 select-none">+</div>
+                      {/* Corner Crosshairs */}
+                      <div className="absolute top-3 left-3 text-xs font-mono font-bold text-white drop-shadow-md z-10 select-none">+</div>
+                      <div className="absolute top-3 right-3 text-xs font-mono font-bold text-white drop-shadow-md z-10 select-none">+</div>
 
-                    {/* Floating badge */}
-                    <div className="absolute top-4 left-4 z-10 bg-[#111111] text-white px-3 py-1 font-mono text-[11px] uppercase tracking-wider">
-                      {project.category}
+                      {/* Floating badge */}
+                      <div className="absolute top-4 left-4 z-10 bg-[#111111] text-white px-3 py-1 font-mono text-[11px] uppercase tracking-wider">
+                        {project.category}
+                      </div>
+
+                      {/* Hover Link / PDF Callout */}
+                      <div className="absolute bottom-4 right-4 z-10 opacity-0 group-hover/card:opacity-100 transition-opacity duration-300 bg-[#111111] text-white px-3 py-1.5 font-mono text-xs flex items-center gap-1.5 border border-white/20">
+                        {project.pdfUrl ? (
+                          <>
+                            <FileText size={13} className="text-[#F04432]" />
+                            <span>OPEN PDF</span>
+                          </>
+                        ) : (
+                          <>
+                            <span>VIEW CASE STUDY</span>
+                            <ArrowUpRight size={13} className="text-[#F04432]" />
+                          </>
+                        )}
+                      </div>
                     </div>
-
-                    {/* Hover Link / PDF Callout */}
-                    <div className="absolute bottom-4 right-4 z-10 opacity-0 group-hover/card:opacity-100 transition-opacity duration-300 bg-[#111111] text-white px-3 py-1.5 font-mono text-xs flex items-center gap-1.5 border border-white/20">
-                      {project.pdfUrl ? (
-                        <>
-                          <FileText size={13} className="text-[#F04432]" />
-                          <span>OPEN PDF</span>
-                        </>
-                      ) : (
-                        <>
-                          <span>DISPLAY LINK</span>
-                          <ArrowUpRight size={13} className="text-[#F04432]" />
-                        </>
-                      )}
-                    </div>
-                  </div>
+                  )}
 
                   {/* Text & Metadata Container */}
                   <div
@@ -244,24 +293,36 @@ export const PortfolioSection: React.FC = () => {
                     <div className="pt-6 border-t border-[#111111]/15 flex items-center justify-between">
                       <span className="font-mono text-xs text-[#111111]/60 flex items-center gap-2">
                         <span className="w-2 h-2 rounded-full bg-[#F04432]" />
-                        {project.pdfUrl ? 'PDF BRAND PRESENTATION' : 'PROJECT SHOWCASE'}
+                        {project.pdfUrl ? 'PDF BRAND PRESENTATION' : project.link ? 'PROJECT SHOWCASE' : 'UI/UX CASE STUDY'}
                       </span>
-                      <button
-                        onClick={() => handleProjectClick(project)}
-                        className="inline-flex items-center gap-1.5 px-3 py-1 bg-[#111111] text-white font-mono text-xs hover:bg-[#F04432] transition-colors cursor-pointer"
-                      >
-                        {project.pdfUrl ? (
-                          <>
-                            <span>OPEN PDF</span>
-                            <FileText size={12} className="text-[#F04432]" />
-                          </>
-                        ) : (
-                          <>
-                            <span>VIEW LINK</span>
-                            <ArrowUpRight size={12} />
-                          </>
-                        )}
-                      </button>
+                      {!project.pdfUrl && project.link ? (
+                        <a
+                          href={project.link}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 px-3 py-1 bg-[#111111] text-white font-mono text-xs hover:bg-[#F04432] transition-colors cursor-pointer"
+                        >
+                          <span>VIEW LINK</span>
+                          <ArrowUpRight size={12} />
+                        </a>
+                      ) : (
+                        <button
+                          onClick={() => handleProjectClick(project)}
+                          className="inline-flex items-center gap-1.5 px-3 py-1 bg-[#111111] text-white font-mono text-xs hover:bg-[#F04432] transition-colors cursor-pointer"
+                        >
+                          {project.pdfUrl ? (
+                            <>
+                              <span>OPEN PDF</span>
+                              <FileText size={12} className="text-[#F04432]" />
+                            </>
+                          ) : (
+                            <>
+                              <span>CASE STUDY</span>
+                              <ArrowUpRight size={12} />
+                            </>
+                          )}
+                        </button>
+                      )}
                     </div>
                   </div>
                 </div>
@@ -360,6 +421,23 @@ export const PortfolioSection: React.FC = () => {
           projectTitle={activePdf.title}
         />
       )}
+      {/* Case Study Detail Modal Overlay */}
+      <ProjectDetailModal
+        project={activeCaseStudy}
+        onClose={() => setActiveCaseStudy(null)}
+        onPrev={() => {
+          if (!activeCaseStudy) return;
+          const idx = filteredProjects.findIndex(p => p.id === activeCaseStudy.id);
+          if (idx > 0) setActiveCaseStudy(filteredProjects[idx - 1]);
+        }}
+        onNext={() => {
+          if (!activeCaseStudy) return;
+          const idx = filteredProjects.findIndex(p => p.id === activeCaseStudy.id);
+          if (idx >= 0 && idx < filteredProjects.length - 1) setActiveCaseStudy(filteredProjects[idx + 1]);
+        }}
+        hasPrev={activeCaseStudy ? filteredProjects.findIndex(p => p.id === activeCaseStudy.id) > 0 : false}
+        hasNext={activeCaseStudy ? filteredProjects.findIndex(p => p.id === activeCaseStudy.id) < filteredProjects.length - 1 : false}
+      />
     </section>
   );
 };
