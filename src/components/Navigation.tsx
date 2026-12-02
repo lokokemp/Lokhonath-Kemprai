@@ -56,9 +56,6 @@ export const Navigation: React.FC<NavigationProps> = ({ onContactClick }) => {
             <span className="font-display font-bold text-xl md:text-2xl tracking-tighter text-[#111111]">
               LOKHO.
             </span>
-            <span className="transition-transform duration-500 group-hover:rotate-90">
-              <StarburstIcon size={16} />
-            </span>
           </a>
 
           {/* Desktop Navigation Links */}

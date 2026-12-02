@@ -184,25 +184,8 @@ export const SERVICES: Service[] = [
 
 export const EDUCATION: EducationItem[] = [
   {
-    id: 'edu-master',
-    number: '01',
-    type: 'degree',
-    degree: 'Master of Design (M.Des)',
-    field: 'Interaction Design & User Experience',
-    institution: 'National Institute of Design (NID)',
-    location: 'Assam & National Centers, India',
-    period: '2025 — 2027',
-    grade: 'Distinction Honors',
-    description: 'Advanced research in human-computer interaction, cognitive ergonomics, complex enterprise design systems, and multi-platform digital product architecture.',
-    highlights: [
-      'Thesis on Cognitive Load Reduction in Enterprise UI Workflows',
-      'Distinction Award for Systemic Interaction Architecture'
-    ],
-    skills: ['Interaction Design', 'UI/UX Architecture', 'Design Systems', 'Cognitive Ergonomics', 'Prototyping']
-  },
-  {
     id: 'edu-bachelor',
-    number: '02',
+    number: '01',
     type: 'degree',
     degree: 'Bachelor of Technology (B.Tech)',
     field: 'Mechanical Engineering',
@@ -216,6 +199,23 @@ export const EDUCATION: EducationItem[] = [
       'Hands-on laboratory research in thermal engineering and fluid mechanics'
     ],
     skills: ['Mechanical Systems', 'Machine Design', 'Thermodynamics', 'CAD Modeling', 'Structural Analysis', 'Engineering Fundamentals']
+  },
+  {
+    id: 'edu-master',
+    number: '02',
+    type: 'degree',
+    degree: 'Master of Design (M.Des)',
+    field: 'Interaction Design & User Experience',
+    institution: 'Indian Institute of Technology',
+    location: 'Guwahati, Assam',
+    period: '2025 — 2027',
+    grade: 'Distinction Honors',
+    description: 'Advanced research in human-computer interaction, cognitive ergonomics, complex enterprise design systems, and multi-platform digital product architecture.',
+    highlights: [
+      'Thesis on Cognitive Load Reduction in Enterprise UI Workflows',
+      'Distinction Award for Systemic Interaction Architecture'
+    ],
+    skills: ['Interaction Design', 'UI/UX Architecture', 'Design Systems', 'Cognitive Ergonomics', 'Prototyping']
   }
 ];
 

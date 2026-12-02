@@ -72,7 +72,7 @@ export const EducationSection: React.FC = () => {
                     <div className="flex items-center justify-between font-mono text-xs mb-3 md:mb-5">
                       <div className="flex items-center gap-2">
                         <span className={`font-bold transition-colors ${isHovered ? 'md:text-[#F04432]' : 'text-[#111111]/60'}`}>
-                          {item.number} // {idx === 0 ? "POSTGRADUATE" : "UNDERGRADUATE"}
+                          {item.number} // {item.id === 'edu-master' ? 'POSTGRADUATE' : 'UNDERGRADUATE'}
                         </span>
                       </div>
 
