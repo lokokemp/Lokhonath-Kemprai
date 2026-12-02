@@ -1,4 +1,5 @@
 import React from 'react';
+import { StarburstIcon } from './StarburstIcon';
 import { ArrowDown, ArrowUpRight } from 'lucide-react';
 import { DESIGNER_INFO } from '../data/portfolioData';
 
@@ -18,8 +19,8 @@ export const Hero: React.FC<HeroProps> = ({ onViewWorkClick, onContactClick }) =
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
-          {/* Primary Column: Bold Editorial Typography & CTAs */}
-          <div className="lg:col-span-12 flex flex-col justify-center">
+          {/* Left Column: Bold Editorial Typography & CTAs */}
+          <div className="lg:col-span-7 flex flex-col justify-center">
             {/* Supertitle / Meta Tag */}
             <div className="inline-flex items-center gap-2 mb-4 md:mb-6">
               <span className="h-px w-6 bg-[#F04432]"></span>
@@ -92,6 +93,62 @@ export const Hero: React.FC<HeroProps> = ({ onViewWorkClick, onContactClick }) =
                   <span className="h-1.5 w-1.5 rounded-full bg-[#F04432]"></span>
                   Open for Q3/Q4
                 </span>
+              </div>
+            </div>
+          </div>
+
+          {/* Right Column: Layered Editorial Portrait & Graphic Badges */}
+          <div className="lg:col-span-5 flex justify-center lg:justify-end">
+            <div className="relative w-full max-w-md">
+              {/* Decorative offset background box */}
+              <div className="absolute -top-4 -right-4 w-full h-full border border-[#111111] pointer-events-none hidden sm:block" />
+
+              {/* Red-orange graphic starburst stamp in the background */}
+              <div className="absolute -bottom-8 -left-8 w-28 h-28 bg-[#F04432] rounded-full flex items-center justify-center text-white p-3 z-20 shadow-lg hover:scale-105 transition-transform duration-300">
+                <div className="text-center">
+                  <StarburstIcon size={24} color="#FFFFFF" className="mx-auto mb-1" />
+                  <span className="block font-display font-bold text-[10px] tracking-widest leading-none">
+                    ASSAM
+                  </span>
+                  <span className="block font-mono text-[8px] tracking-wider opacity-90 mt-0.5">
+                    EST. 2018
+                  </span>
+                </div>
+              </div>
+
+              {/* Corner crosshairs (+) */}
+              <div className="absolute -top-2 -left-2 text-xs font-mono font-bold text-[#111111] z-20">+</div>
+              <div className="absolute -top-2 -right-2 text-xs font-mono font-bold text-[#111111] z-20">+</div>
+              <div className="absolute -bottom-2 -left-2 text-xs font-mono font-bold text-[#111111] z-20">+</div>
+              <div className="absolute -bottom-2 -right-2 text-xs font-mono font-bold text-[#111111] z-20">+</div>
+
+              {/* Main Image Frame */}
+              <div className="relative border-2 border-[#111111] bg-[#DDDAD4] overflow-hidden group">
+                <div className="aspect-4/5 w-full relative overflow-hidden">
+                  <img
+                    src="https://i.ibb.co/B5JGTb2q/portrait.jpg"
+                    alt="Lokhonath Kemprai — Multidisciplinary Designer"
+                    className="w-full h-full object-cover grayscale contrast-125 transition-all duration-700 group-hover:scale-105 group-hover:grayscale-0"
+                    loading="eager"
+                    referrerPolicy="no-referrer"
+                  />
+                  {/* Subtle editorial gradient overlay */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#111111]/40 via-transparent to-transparent opacity-60" />
+                </div>
+
+                {/* Bottom Frame Label Bar */}
+                <div className="bg-[#111111] text-white px-4 py-2.5 flex items-center justify-between text-[11px] font-mono tracking-wider">
+                  <div className="flex items-center gap-2">
+                    <span className="w-1.5 h-1.5 bg-[#F04432] rounded-full"></span>
+                    <span>FIG. 01 // LOKHONATH K.</span>
+                  </div>
+                  <span className="text-white/60">PRODUCT DESIGN</span>
+                </div>
+              </div>
+
+              {/* Floating technical tag */}
+              <div className="absolute top-4 right-4 z-20 bg-[#F3F1ED] border border-[#111111] px-3 py-1 text-[10px] font-mono font-bold tracking-wider text-[#111111] shadow-xs">
+                ARCHIVE / REF. 892
               </div>
             </div>
           </div>

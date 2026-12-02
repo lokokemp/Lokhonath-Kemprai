@@ -44,7 +44,7 @@ export const PortfolioSection: React.FC = () => {
       }
       return;
     }
-    const targetUrl = project.link || 'https://www.behance.net/gallery/237205687/Recurra-Active-Recurring-Payments-Manager/modules/1364254455';
+    const targetUrl = project.link || 'https://www.behance.net/gallery/237205687/Recurra-Active-Recurring-Payments-Manager';
     setDisplayedLink({
       title: project.title,
       subtitle: project.subtitle,
@@ -102,45 +102,43 @@ export const PortfolioSection: React.FC = () => {
             const isEven = idx % 2 === 0;
 
             if (project.layoutType === 'full-width') {
+              const targetUrl = project.link || 'https://www.behance.net/gallery/237205687/Recurra-Active-Recurring-Payments-Manager';
               // Full-width panoramic layout
               return (
                 <article
                   key={project.id}
-                  className="border-2 border-[#111111] bg-white relative overflow-hidden transition-all duration-300"
+                  className="border-2 border-[#111111] bg-white relative overflow-hidden transition-transform duration-300 hover:scale-[1.015] cursor-pointer group/panoramic"
                 >
-                  {/* Top bar with metadata */}
-                  <div className="bg-[#111111] text-white px-6 py-3 flex items-center justify-between font-mono text-xs tracking-wider">
-                    <div className="flex items-center gap-3">
-                      <span className="text-[#F04432] font-bold">{project.number}</span>
-                      <span className="text-white/40">/</span>
-                      <span className="uppercase">{project.category}</span>
-                    </div>
-                    <div className="flex items-center gap-4">
-                      <span className="hidden sm:inline text-white/60">{project.client}</span>
-                      <span className="font-bold">{project.year}</span>
-                    </div>
-                  </div>
-
-                  {/* Wide Panoramic Image */}
-                  <div
-                    onClick={(e) => handleProjectClick(project, e)}
-                    className="relative aspect-21/9 md:aspect-16/7 w-full overflow-hidden bg-[#DDDAD4] cursor-pointer group/panoramic"
-                    role="button"
-                    tabIndex={0}
-                    onKeyDown={(e) => {
-                      if (e.key === 'Enter' || e.key === ' ') {
-                        handleProjectClick(project);
-                      }
-                    }}
+                  <a
+                    href={targetUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     aria-label={`View ${project.title} on Behance`}
+                    className="block w-full focus:outline-none"
                   >
-                    <img
-                      src={project.image}
-                      alt={project.title}
-                      referrerPolicy="no-referrer"
-                      className="w-full h-full object-cover grayscale contrast-115 transition-all duration-700 group-hover/panoramic:scale-105 group-hover/panoramic:grayscale-0 cursor-pointer"
-                    />
-                  </div>
+                    {/* Top bar with metadata */}
+                    <div className="bg-[#111111] text-white px-6 py-3 flex items-center justify-between font-mono text-xs tracking-wider">
+                      <div className="flex items-center gap-3">
+                        <span className="text-[#F04432] font-bold">{project.number}</span>
+                        <span className="text-white/40">/</span>
+                        <span className="uppercase">{project.category}</span>
+                      </div>
+                      <div className="flex items-center gap-4">
+                        <span className="hidden sm:inline text-white/60">{project.client}</span>
+                        <span className="font-bold">{project.year}</span>
+                      </div>
+                    </div>
+
+                    {/* Wide Panoramic Image */}
+                    <div className="relative aspect-21/9 md:aspect-16/7 w-full overflow-hidden bg-[#DDDAD4]">
+                      <img
+                        src={project.image}
+                        alt={project.title}
+                        referrerPolicy="no-referrer"
+                        className="w-full h-full object-cover grayscale contrast-115 transition-all duration-700 group-hover/panoramic:scale-105 group-hover/panoramic:grayscale-0"
+                      />
+                    </div>
+                  </a>
                 </article>
               );
             }

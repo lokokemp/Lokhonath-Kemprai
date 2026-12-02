@@ -116,7 +116,7 @@ export const PROJECTS: Project[] = [
     metrics: ['+180% User Session Time', '42,000 Active Sound Designers', '4.9/5 Creative Industry Score'],
     tools: ['Figma', 'WebGL / Three.js', 'React', 'Web Audio API', 'After Effects'],
     layoutType: 'full-width',
-    link: 'https://www.behance.net/gallery/237205687/Recurra-Active-Recurring-Payments-Manager/modules/1364254455'
+    link: 'https://www.behance.net/gallery/237205687/Recurra-Active-Recurring-Payments-Manager'
   },
   {
     id: 'project-02',
